@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1512">
+  <title>积分训练舱 · 期末 95+</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand" href="#today" data-view-link="today" aria-label="回到今天">
+        <span class="brand-mark">∫</span>
+        <span><b>积分训练舱</b><small>期末 95+ · 含几何应用</small></span>
+      </a>
+      <p class="rail-label">学习系统</p>
+      <nav class="rail-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="today"><span class="nav-index">01</span><span><b>今天</b><small>50 分钟一场</small></span></button>
+        <button class="nav-item" data-view="map"><span class="nav-index">02</span><span><b>知识地图</b><small>概念、题型、例题</small></span></button>
+        <button class="nav-item" data-view="practice"><span class="nav-index">03</span><span><b>练习</b><small>一次只做一题</small></span></button>
+        <button class="nav-item" data-view="mistakes"><span class="nav-index">04</span><span><b>错题</b><span class="nav-badge" id="mistakeCount">0</span><small>隔天再验</small></span></button>
+        <button class="nav-item" data-view="settings"><span class="nav-index">05</span><span><b>设置与档案</b><small>范围和进度</small></span></button>
+      </nav>
+      <div class="rail-summary">
+        <div class="summary-row"><span>掌握度</span><b id="railMastery">0%</b></div>
+        <div class="summary-track"><i id="railMasteryBar"></i></div>
+        <p>当前档案：95+ / 积分与应用 / 每天 100 分钟</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="crumb">学习计划 / <b id="crumbCurrent">今天</b></div>
+          <div class="mobile-brand">积分训练舱</div>
+        </div>
+        <div class="top-actions">
+          <button class="timer-pill" id="timerPill" title="开始或暂停专注计时"><span id="clock">50:00</span><small id="timerState">开始专注</small></button>
+          <button class="profile-pill" id="profilePill">95+ · 100 min / 天</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-today">
+        <div class="view-inner">
+          <div class="session-kicker"><span id="sessionKicker">DAY 1 · SESSION 01</span><i></i></div>
+          <h1 id="sessionTitle">先分清：函数族，还是一个数</h1>
+          <p class="lede" id="sessionDesc">不定积分不是一个孤立的答案，而是所有原函数组成的一族。先把“函数族”和“确定的数”分开，后面的公式和定理才有位置。</p>
+
+          <div class="today-grid">
+            <article class="panel focus-panel">
+              <div class="panel-top"><span class="eyebrow">这场只解决一件事</span><span class="tiny-meta" id="sessionDuration">50 MIN</span></div>
+              <div class="hero-formula" id="sessionFormula">∫ f(x) dx = F(x) + C</div>
+              <div class="concept-pair" id="sessionPair">
+                <div><b>不定积分</b><span>全体原函数，结果是一族函数，必须带 C。</span></div>
+                <div><b>定积分</b><span>一个有上下限的确定数值，不带 C。</span></div>
+              </div>
+              <div class="focus-actions">
+                <button class="primary" id="startSession">开始这一场 · 50 分钟</button>
+                <button class="secondary" id="openSessionPoint">先看知识点</button>
+                <button class="secondary" id="completeSession">完成本场</button>
+              </div>
+              <div class="check-note" id="sessionCheck">过关标准：能用自己的话解释，并独立完成 1 道母题和 1 道变式。</div>
+            </article>
+
+            <article class="panel pulse-panel">
+              <div class="panel-top"><span class="eyebrow">今日状态</span><span class="tiny-meta" id="todayDate"></span></div>
+              <div class="metric-large"><strong id="todayMinutes">0</strong><span>分钟专注</span></div>
+              <div class="metric-list">
+                <div><span>已掌握知识点</span><b id="todayKnown">0</b></div>
+                <div><span>待复习错题</span><b id="todayMistakes">0</b></div>
+                <div><span>本场完成度</span><b id="todayProgress">0%</b></div>
+              </div>
+              <button class="text-action" data-view-link="practice">直接做一题 <span>→</span></button>
+            </article>
+          </div>
+
+          <section class="route-section">
+            <div class="section-head"><div><span class="eyebrow">5 小时主线</span><h2 id="planHeading">三天，六场</h2></div><p id="planSub">每天两场，中间至少休息 10 分钟。</p></div>
+            <div class="day-plan">
+              <div class="day-label"><b id="planDayLabel">DAY 1</b><span>建立框架</span></div>
+              <div class="session-route" id="sessionRoute"></div>
+            </div>
+          </section>
+
+          <section class="next-section">
+            <div class="section-head"><div><span class="eyebrow">下一场</span><h2 id="nextTitle">换元：先找内层导数</h2></div><button class="secondary" id="goNextSession">切到下一场</button></div>
+            <div class="next-grid">
+              <article class="mini-card"><span>识别信号</span><b id="nextSignal">复合函数旁边出现内层导数</b></article>
+              <article class="mini-card"><span>第一反应</span><b id="nextMove">把内层导数凑进 d</b></article>
+              <article class="mini-card"><span>过关题</span><b id="nextCheck">∫2x e^(x²) dx</b></article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-map">
+        <div class="view-inner">
+          <div class="page-head">
+            <div><span class="eyebrow">KNOWLEDGE MAP</span><h1>从定义走到综合题</h1></div>
+            <p>80 分先掌握基础与中档；95+ 还要拿下变上限综合、积分方程、对称性与证明题。</p>
+          </div>
+          <div class="map-toolbar">
+            <div class="filters" id="mapFilters"></div>
+            <div class="legend"><span><i class="dot new"></i>未学</span><span><i class="dot learning"></i>半懂</span><span><i class="dot known"></i>会做</span></div>
+          </div>
+          <div class="knowledge-modules" id="knowledgeModules"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="view-inner">
+          <div class="page-head">
+            <div><span class="eyebrow">PRACTICE</span><h1>先做完，再看答案</h1></div>
+            <p>每题最多给两级提示。选择题立即反馈；计算题先写，再展开解析并自评。</p>
+          </div>
+          <div class="practice-toolbar">
+            <label>知识点<select id="practicePoint"><option value="all">全部</option></select></label>
+            <label>难度<select id="practiceDiff"><option value="all">全部</option><option value="1">基础</option><option value="2">核心</option><option value="3">进阶</option></select></label>
+            <button class="primary" id="drawOne">抽一题</button>
+            <button class="secondary" id="drawFive">连做五题</button>
+            <span class="pool-info" id="poolInfo"></span>
+          </div>
+          <div id="quizStage" class="quiz-stage">
+            <div class="empty-state"><span class="empty-mark">∫</span><h2>今天先做一道</h2><p>选择知识点后抽题。答错会自动进入错题本。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-mistakes">
+        <div class="view-inner">
+          <div class="page-head">
+            <div><span class="eyebrow">ERROR LOOP</span><h1>错题只记录第一处卡点</h1></div>
+            <p>重做时连续两次独立做对，才移出错题本。反复错的知识点回到概念页。</p>
+          </div>
+          <div class="mistake-toolbar">
+            <span id="mistakeSummary">当前没有错题</span>
+            <button class="secondary" id="reviewMistake">抽一道错题复习</button>
+          </div>
+          <div id="mistakeList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="view-inner narrow">
+          <div class="page-head">
+            <div><span class="eyebrow">PROFILE</span><h1>学习档案</h1></div>
+            <p>这里的选择会改变首页路线。当前按你的回答预置为：冲 95+、只学不定积分和定积分、每天两场。</p>
+          </div>
+          <div class="settings-card">
+            <div class="setting-group" data-setting="goal"><h3>目标</h3><div class="choice-row"><button data-value="80-chapter">本章 80</button><button data-value="80-total">整卷 80</button><button data-value="95+">冲 95+</button></div></div>
+            <div class="setting-group" data-setting="scope"><h3>考试范围</h3><div class="choice-row"><button data-value="core">不定积分 + 定积分</button><button data-value="improper">再含反常积分</button><button data-value="application">再含几何应用</button></div></div>
+            <div class="setting-group" data-setting="pace"><h3>节奏</h3><div class="choice-row"><button data-value="one">每天 50 分钟</button><button data-value="two">每天两场 50 分钟</button><button data-value="sprint">临考集中学</button></div></div>
+          </div>
+
+          <div class="settings-card">
+            <div class="panel-top"><div><span class="eyebrow">DATA</span><h3>学习档案</h3></div><button class="secondary" id="resetProgress">重置进度</button></div>
+            <p class="setting-help">进度保存在这个浏览器。换设备时先用“导出 JSON”，再在新设备导入，避免记录丢失。</p>
+            <div class="data-actions">
+              <button class="primary" id="exportData">导出 JSON</button>
+              <button class="secondary" id="copyReport">复制学习报告</button>
+              <label class="secondary file-label">导入 JSON<input type="file" id="importData" accept="application/json"></label>
+            </div>
+            <textarea id="reportText" readonly placeholder="学习报告会显示在这里"></textarea>
+          </div>
+
+          <div class="settings-card">
+            <span class="eyebrow">NOTES</span><h3>我的学习备注</h3>
+            <textarea id="notesText" class="notes-area" placeholder="记录老师强调的题型、考试范围或自己的易错点…"></textarea>
+            <button class="secondary" id="saveNotes">保存备注</button>
+            <span class="tiny-meta" id="notesStatus"></span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>积分训练舱 · 本地离线版</span><span>目标：独立做对，而不是看懂答案</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="手机导航">
+    <button class="active" data-view="today"><span>今天</span></button>
+    <button data-view="map"><span>知识</span></button>
+    <button data-view="practice"><span>练习</span></button>
+    <button data-view="mistakes"><span>错题</span><i id="mobileMistakeCount">0</i></button>
+    <button data-view="settings"><span>我的</span></button>
+  </nav>
+
+  <div class="modal" id="pointModal" role="dialog" aria-modal="true" aria-labelledby="pointModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head"><div><span class="eyebrow" id="pointModalMeta"></span><h2 id="pointModalTitle"></h2></div><button class="close-btn" id="closePointModal" aria-label="关闭">×</button></div>
+      <div class="modal-body" id="pointModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
